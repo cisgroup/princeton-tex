@@ -505,6 +505,18 @@
   }%
 }%
 
+% titleformat=cv sets subsection titles with titlesec's leftmargin shape, which
+% builds the title in a \vtop exactly as wide as the left value of
+% \titlespacing, here 0pt. \marginnote closes with a \kern\parskip, and inside
+% that paragraph the kern is horizontal, so every such heading reported an
+% overfull hbox exactly \parskip wide. Nothing is misplaced: the box is
+% zero-width by design and titlesec \llap's it. \hfuzz is raised inside that
+% \vtop only, so overfull lines anywhere else are still reported.
+\newcommand{\princeton@marginsubsection}[1]{%
+  \hfuzz=\maxdimen
+  \marginsection{#1}%
+}
+
 \ifthenelse{\equal{\princeton@titleformat}{simple}}
 {% Simple spacing
   \titleformat{\section}
@@ -542,7 +554,7 @@
     {\normalfont\normalsize\bfseries\color{black}}
     {}
     {0pt}
-    {\marginsection}
+    {\princeton@marginsubsection}
 
     \titleformat{\subsubsection}
     {\normalfont\normalsize\it\color{black}}

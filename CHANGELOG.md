@@ -5,6 +5,16 @@ All notable changes to the `princeton` document class.
 This project uses dates and a simple version number recorded in the
 `\ProvidesClass` line of `princeton.cls`.
 
+## Unreleased
+
+### Fixed
+
+- **`titleformat=cv` no longer reports an overfull hbox for every subsection
+  heading.** The heading is set in a zero-width box and `\marginnote` leaves a
+  `\kern\parskip` in it, so each one was reported as exactly `\parskip` too
+  wide. Nothing was misplaced and the output is unchanged; the warning is now
+  silenced inside that box only, so real overfull lines are still reported.
+
 ## v1.2 — 2026-09-05
 
 A two-column body mode. Page 1 keeps the wide left margin exactly as before, and
